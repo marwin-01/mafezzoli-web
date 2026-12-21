@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mz-2 wecker, entwurf – Mafezzoli</title>
+  <meta name="description" content="Entwurf für mz-2, einen minimalistischen Open-Source-Wecker, der zum Beispiel anzeigt, wann der Bus fährt.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#ecebe7">
+  <link rel="stylesheet" href="/mz-2/mz2.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "/assets/vendor/three/three.module.min.js",
+        "three/addons/": "/assets/vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body class="mode-tag">
+
+  <header class="bar">
+    <a href="/">mafezzoli</a>
+    <span>mz-2 · entwurf 02</span>
+  </header>
+
+  <main>
+    <canvas id="device" aria-label="3D-Modell des mz-2 Weckers. Ziehen zum Drehen, Drehrad an der Seite stellt die Weckzeit."></canvas>
+
+    <section class="caption">
+      <h1>mz-2</h1>
+      <p>ein block. eine glasfläche. ein drehrad.</p>
+    </section>
+
+    <nav class="modes" aria-label="Tageszeit">
+      <button type="button" data-mode="tag" class="is-on">tag</button>
+      <button type="button" data-mode="morgen">morgen</button>
+      <button type="button" data-mode="nacht">nacht</button>
+    </nav>
+
+    <div class="finishes" role="group" aria-label="Farbe">
+      <button type="button" data-finish="weiss" class="is-on" aria-label="weiss" style="--c:#e9e8e3"></button>
+      <button type="button" data-finish="alu" aria-label="aluminium" style="--c:#bdbdb9"></button>
+      <button type="button" data-finish="schwarz" aria-label="schwarz" style="--c:#2a2a2b"></button>
+    </div>
+  </main>
+
+  <script type="module" src="/mz-2/mz2.js"></script>
+</body>
+</html>

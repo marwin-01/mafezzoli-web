@@ -1,0 +1,125 @@
+:root {
+  --bg: #ecebe7;
+  --fg: #151515;
+  --mute: #8a8a86;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body.mode-morgen { --bg: #eee4d8; }
+body.mode-nacht { --bg: #111112; --fg: #e8e8e4; --mute: #6c6c69; }
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.8s, color 0.8s;
+}
+
+#device {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#device:active { cursor: grabbing; }
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 24px;
+  color: var(--mute);
+}
+
+.bar a {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.caption {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  z-index: 2;
+}
+
+.caption h1 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.caption p {
+  margin: 2px 0 0;
+  color: var(--mute);
+}
+
+.modes {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  gap: 18px;
+  transform: translateX(-50%);
+}
+
+.modes button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  cursor: pointer;
+}
+
+.modes button.is-on { color: var(--fg); }
+.modes button:hover { color: var(--fg); }
+
+.finishes {
+  position: fixed;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+
+.finishes button {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 50%;
+  background: var(--c);
+  cursor: pointer;
+}
+
+.finishes button.is-on {
+  outline: 1px solid var(--fg);
+  outline-offset: 3px;
+}
+
+button:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .caption p { display: none; }
+}
