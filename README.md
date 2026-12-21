@@ -8,6 +8,7 @@ Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausg
 - `projekte/vorlage.html` – Vorlage für eine Projektseite
 - `assets/style.css` – alle Styles
 - `assets/img/` – Bilder
+- `bruno/` – „Bruno und der Hut“, gezeichnete Scroll-Geschichte (Canvas, Schrift Caveat unter OFL in `assets/fonts/caveat/`)
 - `3d/scene.js` – 3D-Szene (three.js, lokal in `assets/vendor/three/`, MIT-Lizenz)
 
 ## Neues Projekt

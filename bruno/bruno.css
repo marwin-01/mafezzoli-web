@@ -1,0 +1,157 @@
+@font-face {
+  font-family: "Caveat";
+  src: url("/assets/fonts/caveat/caveat-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("/assets/fonts/caveat/caveat-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3efe6;
+  --ink: #28282e;
+  --k: 1;
+  color-scheme: light;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  -webkit-font-smoothing: antialiased;
+}
+
+#paper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+}
+
+#world {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.brand {
+  position: fixed;
+  top: 14px;
+  left: 18px;
+  z-index: 3;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  border-radius: 6px;
+  background: rgba(243, 239, 230, 0.85);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* Bildunterschriften: werden "hingeschrieben", wenn sie ins Bild kommen */
+
+.cap {
+  position: absolute;
+  margin: 0;
+  font-size: max(19px, calc(30px * var(--k)));
+  font-weight: 400;
+  line-height: 1.08;
+  transform: rotate(var(--r, 0deg));
+  transform-origin: left top;
+  clip-path: inset(-30% 100% -30% -5%);
+  transition: clip-path 1.4s cubic-bezier(0.45, 0.05, 0.3, 1);
+  text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper), 0 0 1px var(--paper);
+}
+
+.cap.on {
+  clip-path: inset(-30% -10% -30% -10%);
+}
+
+.cap b {
+  font-weight: 700;
+}
+
+.cap.big {
+  white-space: nowrap;
+}
+
+.cap.big,
+.cap .big {
+  font-size: max(34px, calc(60px * var(--k)));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.end p {
+  margin: 0 0 0.25em;
+}
+
+.btn {
+  margin-top: 0.5em;
+  padding: 0.12em 0.8em 0.22em;
+  border: 2px solid currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: max(21px, calc(28px * var(--k)));
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.end.on .btn {
+  pointer-events: auto;
+}
+
+.btn:hover {
+  background: rgba(40, 40, 46, 0.06);
+}
+
+.btn:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: 4px;
+}
+
+.hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 2;
+  margin: 0;
+  font-size: 26px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.hint span {
+  display: inline-block;
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+.hint.off {
+  opacity: 0;
+}
+
+@keyframes bob {
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap { transition: none; }
+  .hint span { animation: none; }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruno und der Hut – Mafezzoli</title>
+  <meta name="description" content="Bruno hat seinen Hut verloren. Eine gezeichnete Scroll-Geschichte ohne jeden Zweck.">
+  <link rel="canonical" href="https://mafezzoli.ch/bruno/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="preload" href="/assets/fonts/caveat/caveat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/caveat/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/bruno/bruno.css">
+</head>
+<body>
+
+  <a class="brand" href="/">Mafezzoli</a>
+
+  <canvas id="paper" aria-hidden="true"></canvas>
+
+  <main id="world" aria-label="Bruno und der Hut, eine gezeichnete Geschichte zum Runterscrollen">
+    <h1 class="cap big" data-y="96" data-r="-2">Das ist Bruno.</h1>
+    <p class="cap" data-y="190" data-r="1">Bruno hat einen Hut.</p>
+    <p class="cap late" id="hatte" data-y="240" data-r="-3">Hatte.</p>
+
+    <p class="cap" data-y="680" data-r="-1">Bruno holt ihn zurück.<br>Auf seine Art.</p>
+
+    <p class="cap" data-y="1090" data-r="1"><b>21. Stock.</b><br>Frau Keller putzt sich die Zähne. Seit 40 Minuten.</p>
+    <p class="cap" data-y="1440" data-r="-2">(Arme sind normalerweise kürzer.)</p>
+    <p class="cap" data-y="1780" data-r="-1"><b>18. Stock.</b><br>Die Katze findet das alles sehr verdächtig.</p>
+    <p class="cap" data-y="2470" data-r="1"><b>15. Stock.</b><br>Taubensitzung.<br>Traktandum 1: Brot.</p>
+    <p class="cap" data-y="2880" data-r="-2">Halbzeit. Bruno spürt seine Finger nicht mehr.</p>
+    <p class="cap" data-y="3160" data-r="1"><b>12. Stock.</b><br>Herr Gerber giesst seinen Kaktus. Der Kaktus hat nicht darum gebeten.</p>
+    <p class="cap" data-y="3850" data-r="-1"><b>9. Stock.</b><br>Herr Brunner übt Trompete. Seit 1987.</p>
+    <p class="cap" data-y="4230" data-r="2">Bruno bereut nichts.</p>
+    <p class="cap" data-y="4540" data-r="-1"><b>6. Stock.</b><br>Zu vermieten. Spinne inklusive.</p>
+    <p class="cap" data-y="5230" data-r="1"><b>3. Stock.</b><br>Oma Huber strickt einen Schal. Er ist fast so lang wie Brunos Arm.</p>
+    <p class="cap" data-y="5830" data-r="-2">Ganz unten.<br>Eine Schnecke bewacht den Hut.</p>
+
+    <div class="cap late end" id="ende" data-y="6120" data-r="-1">
+      <p class="big">Geschafft.</p>
+      <p>Bruno hat seinen Hut wieder.<br>Diese Seite hatte nie einen Zweck.</p>
+      <button class="btn" type="button" id="nochmal">Nochmal von oben ↑</button>
+    </div>
+  </main>
+
+  <p class="hint" id="hint" aria-hidden="true">scrollen <span>↓</span></p>
+
+  <script type="module" src="/bruno/bruno.js"></script>
+</body>
+</html>
