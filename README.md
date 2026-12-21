@@ -6,6 +6,7 @@ Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausg
 - `projekte/vorlage.html` – Vorlage für eine Projektseite
 - `assets/style.css` – alle Styles
 - `assets/img/` – Bilder
+- `3d/` – interaktive 3D-Szene „Wellenfeld“ (three.js, lokal in `assets/vendor/three/`, MIT-Lizenz)
 
 ## Neues Projekt
 
