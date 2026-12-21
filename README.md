@@ -9,6 +9,7 @@ Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausg
 - `assets/style.css` – alle Styles
 - `assets/img/` – Bilder
 - `bruno/` – „Bruno und der Hut“, gezeichnete Scroll-Geschichte (Canvas, Schrift Caveat unter OFL in `assets/fonts/caveat/`)
+- `mz-1/` – Produktseite für den erfundenen Timer mz-1 (three.js, funktionierender Timer, Explosionszeichnung beim Scrollen)
 - `3d/scene.js` – 3D-Szene (three.js, lokal in `assets/vendor/three/`, MIT-Lizenz)
 
 ## Neues Projekt

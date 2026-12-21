@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mz-1 timer – Mafezzoli</title>
+  <meta name="description" content="mz-1: ein Timer aus Aluminium mit einem Knopf und einem Display. Ein Produktkonzept von Mafezzoli.">
+  <link rel="canonical" href="https://mafezzoli.ch/mz-1/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#ecebe7">
+  <link rel="stylesheet" href="/mz-1/mz1.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "/assets/vendor/three/three.module.min.js",
+        "three/addons/": "/assets/vendor/three/addons/"
+    } }
+  </script>
+</head>
+<body>
+
+  <header class="bar">
+    <a class="bar-brand" href="/">mafezzoli</a>
+    <nav aria-label="Seitennavigation">
+      <a href="#stage">mz-1</a>
+      <a href="#funktionen">funktionen</a>
+      <a href="#daten">technische daten</a>
+    </nav>
+    <span class="bar-tag">konzept / 2026</span>
+  </header>
+
+  <main>
+
+    <section class="stage" id="stage" aria-label="Der mz-1 in 3D">
+      <div class="sticky">
+        <canvas id="device" aria-label="3D-Modell des mz-1 Timers. Drehknopf mit der Maus ziehen, um die Zeit einzustellen."></canvas>
+        <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+        <div class="callouts" id="callouts" aria-hidden="true"></div>
+
+        <div class="step" data-step="0">
+          <p class="tag">[00] timer</p>
+          <h1 class="name">mz-1</h1>
+          <p class="lede">ein timer. sonst nichts.</p>
+          <div class="controls" role="group" aria-label="Timer bedienen">
+            <button type="button" data-act="minus" aria-label="eine Minute weniger">−1:00</button>
+            <button type="button" data-act="toggle" class="primary" id="toggle">start</button>
+            <button type="button" data-act="plus" aria-label="eine Minute mehr">+1:00</button>
+            <button type="button" data-act="reset">reset</button>
+          </div>
+          <div class="finish" role="group" aria-label="Farbe wählen">
+            <span>farbe</span>
+            <button type="button" data-finish="alu" class="swatch is-on" aria-label="aluminium" style="--c:#d4d4d0;--k:#ff5a1f"></button>
+            <button type="button" data-finish="schwarz" class="swatch" aria-label="schwarz" style="--c:#2a2a2b;--k:#ff5a1f"></button>
+            <button type="button" data-finish="weiss" class="swatch" aria-label="weiss" style="--c:#f4f4f1;--k:#2b6cff"></button>
+          </div>
+          <p class="hint mono">knopf ziehen zum einstellen &nbsp;·&nbsp; scrollen ↓</p>
+        </div>
+
+        <div class="step" data-step="1">
+          <p class="tag">[01] gehäuse</p>
+          <h2 class="title">aus einem block.</h2>
+          <p class="text">gefräst aus einem stück aluminium, sandgestrahlt und eloxiert. 88 × 88 × 32 mm. passt neben jede tastatur und in jede jackentasche, wenn die jacke gross genug ist.</p>
+        </div>
+
+        <div class="step" data-step="2">
+          <p class="tag">[02] innen</p>
+          <h2 class="title">acht teile.</h2>
+          <p class="text">keine schrauben von aussen sichtbar. alles lässt sich öffnen, tauschen und reparieren.</p>
+        </div>
+
+        <div class="step" data-step="3">
+          <p class="tag">[03] bedienung</p>
+          <h2 class="title">ein knopf.<br>ein display.<br>keine app.</h2>
+          <p class="text">drehen stellt die zeit. jede raste sind zehn sekunden. drücken startet. wenn die zeit um ist, piepst er dreimal. höflich.</p>
+        </div>
+
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="funktionen">
+      <header class="section-head">
+        <p class="tag">[04] funktionen</p>
+        <h2 class="title">was er kann.</h2>
+      </header>
+      <ol class="grid">
+        <li class="cell">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 12v10"/><path d="M50 18a26 26 0 0 1 6 20" class="accent"/><path d="M56 38l-5-3M56 38l2-6" class="accent"/></svg>
+          <span class="num">01</span>
+          <h3>drehen</h3>
+          <p>stellt die zeit. 10 sekunden pro raste, bis 99 minuten.</p>
+        </li>
+        <li class="cell">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="14"/><path d="M32 6v14" class="accent"/><path d="M26 14l6 6 6-6" class="accent"/></svg>
+          <span class="num">02</span>
+          <h3>drücken</h3>
+          <p>start. nochmal drücken: pause. lange drücken: zurück auf null.</p>
+        </li>
+        <li class="cell">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="20" width="40" height="24" rx="3"/><path d="M20 32h4M28 32h4M36 32h4" class="accent"/></svg>
+          <span class="num">03</span>
+          <h3>warten</h3>
+          <p>der knopf dreht sich langsam zurück, während die zeit abläuft.</p>
+        </li>
+        <li class="cell">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="14" width="28" height="40" rx="4"/><path d="M26 8h12"/><path d="M32 26l-6 10h12l-6 10" class="accent"/></svg>
+          <span class="num">04</span>
+          <h3>laden</h3>
+          <p>usb-c. eine ladung hält ungefähr drei wochen.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="daten">
+      <header class="section-head">
+        <p class="tag">[05] technische daten</p>
+        <h2 class="title">die zahlen.</h2>
+      </header>
+      <dl class="specs">
+        <div><dt>abmessungen</dt><dd>88 × 88 × 32 mm</dd></div>
+        <div><dt>gewicht</dt><dd>210 g</dd></div>
+        <div><dt>gehäuse</dt><dd>aluminium 6061, eloxiert</dd></div>
+        <div><dt>knopf</dt><dd>aluminium, 36 mm, 36 rasten</dd></div>
+        <div><dt>display</dt><dd>1.3" oled, 128 × 64 px</dd></div>
+        <div><dt>bereich</dt><dd>10 s bis 99 min 50 s</dd></div>
+        <div><dt>ton</dt><dd>1 w lautsprecher, drei lautstärken</dd></div>
+        <div><dt>akku</dt><dd>li-po, 1200 mah</dd></div>
+        <div><dt>laufzeit</dt><dd>ca. 3 wochen</dd></div>
+        <div><dt>anschluss</dt><dd>usb-c</dd></div>
+        <div><dt>füsse</dt><dd>silikon, orange</dd></div>
+        <div><dt>im karton</dt><dd>mz-1, usb-c kabel, ein aufkleber, anleitung (eine seite)</dd></div>
+      </dl>
+    </section>
+
+    <section class="section outro">
+      <p class="tag">[06] verfügbarkeit</p>
+      <h2 class="title">gibt es nicht.</h2>
+      <p class="text">der mz-1 ist ein designkonzept von mafezzoli. er existiert nur auf dieser seite. der timer oben funktioniert trotzdem.</p>
+      <a class="back mono" href="#stage">nach oben ↑</a>
+    </section>
+
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 mafezzoli</span>
+    <span>mz-1 / konzept</span>
+  </footer>
+
+  <script type="module" src="/mz-1/mz1.js"></script>
+</body>
+</html>
