@@ -4,4 +4,7 @@
     <loc>https://mafezzoli.ch/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://mafezzoli.ch/bruno/</loc>
+  </url>
 </urlset>
