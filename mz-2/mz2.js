@@ -7,12 +7,16 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const W = 13;        // Breite
 const H = 7;         // Höhe
 const D = 6.5;       // Tiefe
-const R = 1.1;       // Kantenradius
+const SLANT = 1.4;   // Front oben um so viel nach hinten geneigt
+const BEV = 0.3;     // Rundung der Seitenkanten
 const LIFT = 0.3;    // Sockel, auf dem der Block schwebt
 const CY = LIFT + H / 2;
-const GW = 10.2;     // Glasfläche
-const GH = 4.5;
-const GR = 0.45;
+const GW = 8.4;      // Display-Fenster, kleiner als die Front
+const GH = 3.2;
+const GR = 0.35;
+const TILT = Math.atan2(SLANT, H - 2 * BEV);
+const FY = H / 2 + 0.2;                     // Höhe der Fenstermitte über dem Sockel
+const FZ = D / 2 - (SLANT * FY) / H;        // Frontfläche auf dieser Höhe
 
 const canvas = document.getElementById('device');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -25,6 +29,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#ecebe7');
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentRotation.y = 0.7;  // Spitzlicht nicht frontal auf der schrägen Fläche
 
 const camera = new THREE.PerspectiveCamera(28, 1, 1, 400);
 const target = new THREE.Vector3(0, CY - 0.6, 0);
@@ -75,11 +80,44 @@ const device = new THREE.Group();
 scene.add(device);
 
 const shellMat = new THREE.MeshPhysicalMaterial({
-  color: '#e9e8e3', roughness: 0.55, metalness: 0, clearcoat: 0.15, clearcoatRoughness: 0.6,
+  color: '#b3b3af', roughness: 0.42, metalness: 0.9, clearcoat: 0, clearcoatRoughness: 0.6,
 });
 
-const body = new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 8, R), shellMat);
-body.position.y = CY;
+/* Seitenprofil mit gerundeten Ecken, entlang der Breite extrudiert */
+function roundedPoly(pts, r) {
+  const s = new THREE.Shape();
+  const n = pts.length;
+  const v = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y); return [x / l, y / l]; };
+  for (let i = 0; i < n; i++) {
+    const p = pts[i], prev = pts[(i + n - 1) % n], next = pts[(i + 1) % n];
+    const a = v(p, prev), b = v(p, next);
+    const A = [p[0] + a[0] * r, p[1] + a[1] * r];
+    const B = [p[0] + b[0] * r, p[1] + b[1] * r];
+    if (i === 0) s.moveTo(A[0], A[1]); else s.lineTo(A[0], A[1]);
+    s.quadraticCurveTo(p[0], p[1], B[0], B[1]);
+  }
+  s.closePath();
+  return s;
+}
+function bodyGeometry() {
+  const profile = roundedPoly([
+    [-D / 2 + BEV, BEV],
+    [D / 2 - BEV, BEV],
+    [D / 2 - BEV - SLANT, H - BEV],
+    [-D / 2 + BEV, H - BEV],
+  ], 0.85);
+  const depth = W - 2 * BEV;
+  const g = new THREE.ExtrudeGeometry(profile, {
+    depth, curveSegments: 16, bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelSegments: 6,
+  });
+  g.translate(0, 0, -depth / 2);
+  g.rotateY(-Math.PI / 2);
+  g.translate(0, LIFT, 0);
+  g.computeVertexNormals();
+  return g;
+}
+
+const body = new THREE.Mesh(bodyGeometry(), shellMat);
 body.castShadow = true;
 body.receiveShadow = true;
 device.add(body);
@@ -116,13 +154,19 @@ function planeUVs(geo, w, h) {
   return geo;
 }
 
+/* Display-Fenster auf der geneigten Front */
+const face = new THREE.Group();
+face.position.set(0, LIFT + FY, FZ);
+face.rotation.x = -TILT;
+device.add(face);
+
 /* Fuge um das Glas */
 const gap = new THREE.Mesh(
   new THREE.ShapeGeometry(roundedRect(GW + 0.1, GH + 0.1, GR + 0.05), 12),
-  new THREE.MeshBasicMaterial({ color: '#2b2b2b' }),
+  new THREE.MeshBasicMaterial({ color: '#1a1a1a' }),
 );
-gap.position.set(0, CY, D / 2 + 0.004);
-device.add(gap);
+gap.position.z = 0.02;
+face.add(gap);
 
 /* Bildschirm: 1400 px breit, Seitenverhältnis der Glasfläche */
 const screenCanvas = document.createElement('canvas');
@@ -139,8 +183,8 @@ const glassMat = new THREE.MeshPhysicalMaterial({
   emissive: '#ffffff', emissiveMap: screenTex, emissiveIntensity: 1, specularIntensity: 0.6,
 });
 const glass = new THREE.Mesh(planeUVs(new THREE.ShapeGeometry(roundedRect(GW, GH, GR), 12), GW, GH), glassMat);
-glass.position.set(0, CY, D / 2 + 0.01);
-device.add(glass);
+glass.position.z = 0.03;
+face.add(glass);
 
 /* Drehrad (Krone) rechts */
 const KR = 0.82;
@@ -162,7 +206,7 @@ function knurledCylinder() {
   return g;
 }
 const knob = new THREE.Group();
-knob.position.set(W / 2 + KL / 2 - 0.02, CY + 0.6, -0.4);
+knob.position.set(W / 2 + KL / 2 - 0.02, CY + 0.5, -0.5);
 device.add(knob);
 const knobMesh = new THREE.Mesh(knurledCylinder(), shellMat);
 knobMesh.castShadow = true;
@@ -226,27 +270,27 @@ function drawScreen(now) {
   sctx.fillStyle = '#000';
   sctx.fillRect(0, 0, cw, ch);
   sctx.textBaseline = 'alphabetic';
-  const bigY = ch * 0.64;
+  const bigY = ch * 0.66;
   const lineY = ch * 0.86;
 
   if (flashing) {
-    drawBig(hhmm(alarm), mode === 'nacht' ? '#a83414' : '#ff7a3a', bigY, 300);
+    drawBig(hhmm(alarm), mode === 'nacht' ? '#a83414' : '#ff7a3a', bigY, 290);
     drawLine([['wecker', mode === 'nacht' ? '#5e1d0b' : '#8a8a85']], lineY, 38);
   } else if (mode === 'tag') {
-    drawBig(hhmm(mins), '#f1f0ec', bigY, 300);
+    drawBig(hhmm(mins), '#f1f0ec', bigY, 290);
     drawLine([
       ['bus 33 in ', '#8a8a85'],
       [`${bus} min`, '#ff6a24'],
       ['  ·  −2°', '#8a8a85'],
     ], lineY, 38);
   } else if (mode === 'morgen') {
-    drawBig(hhmm(alarm), '#ffcf9f', bigY, 300);
+    drawBig(hhmm(alarm), '#ffcf9f', bigY, 290);
     drawLine([
       ['guten morgen  ·  4° sonnig  ·  bus 33 in ', '#b88458'],
       [`${bus + 4} min`, '#ff8a3d'],
     ], lineY, 38);
   } else {
-    drawBig(hhmm(mins), '#8f2a10', bigY, 300);
+    drawBig(hhmm(mins), '#8f2a10', bigY, 290);
     drawLine([[`◦ ${hhmm(alarm)}`, '#4e170a']], lineY, 34);
   }
   screenTex.needsUpdate = true;
@@ -276,7 +320,7 @@ document.querySelectorAll('.modes button').forEach((b) => b.addEventListener('cl
 /* ---------- Oberflächen ---------- */
 const FINISHES = {
   weiss:   { color: '#e9e8e3', roughness: 0.55, metalness: 0,    clearcoat: 0.15 },
-  alu:     { color: '#c6c6c2', roughness: 0.3,  metalness: 0.92, clearcoat: 0 },
+  alu:     { color: '#b3b3af', roughness: 0.42, metalness: 0.9,  clearcoat: 0 },
   schwarz: { color: '#2a2a2b', roughness: 0.48, metalness: 0.05, clearcoat: 0.25 },
 };
 document.querySelectorAll('.finishes button').forEach((b) => b.addEventListener('click', () => {
