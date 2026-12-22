@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3D-Druck nach Mass: Halterungen und Ersatzteile – Mafezzoli</title>
-  <meta name="description" content="Halterungen, Ersatzteile und Einzelstücke, nach deinen Massen gezeichnet und 3D-gedruckt. Anfrage per Mail mit Foto und Massen.">
+  <meta name="description" content="Halterungen, Ersatzteile und Einzelstücke, nach deinen Massen gezeichnet und 3D-gedruckt.">
   <link rel="canonical" href="https://mafezzoli.ch/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -45,7 +45,7 @@
           <h1 class="headline">Teile, die es nirgends zu kaufen gibt.</h1>
           <p class="lead">Ich zeichne Halterungen, Ersatzteile und Einzelstücke nach deinen Massen und drucke sie auf meinem 3D-Drucker.</p>
           <div class="btn-row">
-            <a class="btn" href="mailto:kontakt@mafezzoli.ch?subject=Anfrage%203D-Druck&amp;body=Hallo%0D%0A%0D%0AIch%20brauche%3A%0D%0A%0D%0AMasse%20%28L%C3%A4nge%2C%20Breite%2C%20H%C3%B6he%29%3A%0D%0A%0D%0AWof%C3%BCr%20und%20wo%20im%20Einsatz%3A%0D%0A%0D%0ASt%C3%BCckzahl%3A%0D%0A%0D%0AFotos%20h%C3%A4ngen%20an.%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A">Anfrage per Mail</a>
+            <a class="btn" href="#leistungen">Leistungen ansehen</a>
             <a class="more" href="#ablauf">So läuft es ab</a>
           </div>
         </div>
@@ -127,7 +127,7 @@
         <ol class="steps">
           <li>
             <h3>Du schreibst mir</h3>
-            <p>Eine Mail mit Foto, Massen und ein, zwei Sätzen dazu, was das Teil können muss.</p>
+            <p>Mit Foto, Massen und ein, zwei Sätzen dazu, was das Teil können muss.</p>
           </li>
           <li>
             <h3>Ich zeichne das Teil</h3>
@@ -144,16 +144,11 @@
     <section class="section section-alt" id="anfrage">
       <div class="wrap request">
         <div>
-          <h2 class="section-title">Schreib mir, was du brauchst.</h2>
-          <p class="lead">Es muss nicht alles klar sein. Was fehlt, frage ich nach.</p>
-          <a class="contact-mail" href="mailto:kontakt@mafezzoli.ch">kontakt@mafezzoli.ch</a>
-          <div class="btn-row">
-            <a class="btn" href="mailto:kontakt@mafezzoli.ch?subject=Anfrage%203D-Druck&amp;body=Hallo%0D%0A%0D%0AIch%20brauche%3A%0D%0A%0D%0AMasse%20%28L%C3%A4nge%2C%20Breite%2C%20H%C3%B6he%29%3A%0D%0A%0D%0AWof%C3%BCr%20und%20wo%20im%20Einsatz%3A%0D%0A%0D%0ASt%C3%BCckzahl%3A%0D%0A%0D%0AFotos%20h%C3%A4ngen%20an.%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A">Anfrage per Mail</a>
-            <button class="btn btn-quiet" id="copy" type="button" aria-live="polite" hidden>Adresse kopieren</button>
-          </div>
+          <h2 class="section-title">Anfragen sind bald möglich.</h2>
+          <p class="lead">Ich richte den Kontakt gerade ein. Diese Angaben kannst du schon vorbereiten.</p>
         </div>
         <div class="checklist">
-          <h3>Das hilft in der Mail</h3>
+          <h3>Das hilft bei der Anfrage</h3>
           <dl>
             <div><dt>Fotos</dt><dd>Vom Teil und vom Ort, wo es hinkommt</dd></div>
             <div><dt>Masse</dt><dd>Länge, Breite, Höhe und Löcher in Millimetern</dd></div>
@@ -169,27 +164,8 @@
   <footer class="footer">
     <div class="wrap">
       <p>© 2026 Mafezzoli</p>
-      <ul>
-        <li><a href="mailto:kontakt@mafezzoli.ch">kontakt@mafezzoli.ch</a></li>
-      </ul>
     </div>
   </footer>
 
-  <script>
-    // Für alle ohne eingerichtetes Mailprogramm: Adresse in die Zwischenablage
-    const copy = document.getElementById('copy');
-    if (navigator.clipboard) {
-      copy.hidden = false;
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('kontakt@mafezzoli.ch');
-          copy.textContent = 'Adresse kopiert';
-        } catch {
-          copy.textContent = 'Kopieren nicht möglich';
-        }
-        setTimeout(() => { copy.textContent = 'Adresse kopieren'; }, 2500);
-      });
-    }
-  </script>
 </body>
 </html>

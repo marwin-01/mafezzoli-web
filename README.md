@@ -2,7 +2,7 @@
 
 Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausgeliefert.
 
-- `index.html` – Startseite: 3D-Druck nach Mass (Leistungen, Arbeiten, Ablauf, Anfrage per Mail)
+- `index.html` – Startseite: 3D-Druck nach Mass (Leistungen, Arbeiten, Ablauf, Anfrage)
 - `start.html` – frühere Portfolio-Startseite, nicht verlinkt und auf noindex
 - `projekte/vorlage.html` – Vorlage für eine Projektseite
 - `assets/style.css` – alle Styles
@@ -19,8 +19,8 @@ Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausg
 
 Mit eigener Projektseite zusätzlich: `projekte/vorlage.html` kopieren, Texte ersetzen, die Zeile `<meta name="robots" content="noindex">` entfernen, die Kachel verlinken und die Seite in `sitemap.xml` eintragen.
 
-## Mailadresse ändern
+## Kontakt
 
-`kontakt@mafezzoli.ch` steht in `index.html` (Knöpfe, Adresse, Kopieren-Script, Footer) und in `projekte/vorlage.html`.
+Zurzeit steht bewusst keine Mailadresse auf der Seite. Die fertige Variante mit Anfrage-Knopf, vorbereiteter Mail und „Adresse kopieren“ ist im Commit vor „Mailadresse vorerst entfernt“ und lässt sich mit `git revert` zurückholen.
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.
