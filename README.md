@@ -2,21 +2,25 @@
 
 Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausgeliefert.
 
-- `index.html` – zurzeit die 3D-Szene „Wellenfeld“ (Script in `3d/scene.js`)
-- `start.html` – Portfolio-Startseite (Arbeiten, Über mich, Kontakt), vorübergehend nicht verlinkt und auf noindex.
-  Zurückwechseln: `start.html` wieder zu `index.html` machen, canonical statt noindex setzen.
+- `index.html` – Startseite: 3D-Druck nach Mass (Leistungen, Arbeiten, Ablauf, Anfrage per Mail)
+- `start.html` – frühere Portfolio-Startseite, nicht verlinkt und auf noindex
 - `projekte/vorlage.html` – Vorlage für eine Projektseite
 - `assets/style.css` – alle Styles
-- `assets/img/` – Bilder
+- `assets/img/` – Bilder. Zahnrad, Halterung, Ersatzteil und Gehäuse sind gerenderte Beispielteile und können durch eigene Fotos mit gleichem Dateinamen ersetzt werden.
+- `assets/fonts/hanken-grotesk/` – Schrift Hanken Grotesk (OFL)
 - `bruno/` – „Bruno und der Hut“, gezeichnete Scroll-Geschichte (Canvas, Schrift Caveat unter OFL in `assets/fonts/caveat/`)
 - `mz-1/` – Produktseite für den erfundenen Timer mz-1 (three.js, funktionierender Timer, Explosionszeichnung beim Scrollen)
-- `3d/scene.js` – 3D-Szene (three.js, lokal in `assets/vendor/three/`, MIT-Lizenz)
+- `3d/` – 3D-Szene „Wellenfeld“, frühere Startseite (three.js, lokal in `assets/vendor/three/`, MIT-Lizenz)
 
 ## Neues Projekt
 
-1. `projekte/vorlage.html` kopieren, z. B. nach `projekte/mein-projekt.html`, Texte ersetzen und die Zeile `<meta name="robots" content="noindex">` entfernen.
-2. Bilder nach `assets/img/` legen und in den `<div class="tile-media">` als `<img>` einsetzen.
-3. In der Portfolio-Startseite eine Kachel im Bereich „Arbeiten“ kopieren und auf die neue Seite verlinken.
-4. Die neue Seite in `sitemap.xml` eintragen.
+1. Foto nach `assets/img/` legen.
+2. In `index.html` im Bereich „Arbeiten“ das `<img>` in eine Kachel setzen und Titel und Text ersetzen. Die Anleitung steht dort als Kommentar.
+
+Mit eigener Projektseite zusätzlich: `projekte/vorlage.html` kopieren, Texte ersetzen, die Zeile `<meta name="robots" content="noindex">` entfernen, die Kachel verlinken und die Seite in `sitemap.xml` eintragen.
+
+## Mailadresse ändern
+
+`kontakt@mafezzoli.ch` steht in `index.html` (Knöpfe, Adresse, Kopieren-Script, Footer) und in `projekte/vorlage.html`.
 
 Lokal ansehen: `python3 -m http.server` im Ordner starten und http://localhost:8000 öffnen.

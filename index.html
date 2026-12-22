@@ -1,70 +1,195 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
-  <!-- Vorübergehend: 3D-Szene als Startseite. Die Portfolio-Startseite liegt in start.html. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mafezzoli</title>
-  <meta name="description" content="Eine interaktive 3D-Szene: ein Feld aus Säulen, das sich wie Wasser bewegt.">
+  <title>3D-Druck nach Mass: Halterungen und Ersatzteile – Mafezzoli</title>
+  <meta name="description" content="Halterungen, Ersatzteile und Einzelstücke, nach deinen Massen gezeichnet und 3D-gedruckt. Anfrage per Mail mit Foto und Massen.">
   <link rel="canonical" href="https://mafezzoli.ch/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="3D-Druck nach Mass – Mafezzoli">
+  <meta property="og:description" content="Halterungen, Ersatzteile und Einzelstücke, nach deinen Massen gezeichnet und gedruckt.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mafezzoli.ch/">
+  <meta property="og:image" content="https://mafezzoli.ch/assets/img/og.jpg">
+  <link rel="preload" href="/assets/fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
-  <style>
-    :root {
-      color-scheme: dark;
-      --text: #f5f5f7;
-      --text-2: #86868b;
-      --bg: #000;
-      --nav: rgba(0, 0, 0, 0.5);
-      --link: #2997ff;
-    }
-    html, body { height: 100%; }
-    body { overflow: hidden; background: #000; }
-    .nav { position: fixed; inset: 0 0 auto; }
-    #stage { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-    #stage:active { cursor: grabbing; }
-    .caption {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      padding: 96px 0 28px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
-      pointer-events: none;
-    }
-    .caption .wrap { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
-    .caption h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: 0.011em; }
-    .caption p { margin: 2px 0 0; color: var(--text-2); font-size: 14px; }
-    .hint { color: var(--text-2); font-size: 12px; text-align: right; }
-    .fallback { position: fixed; inset: 0; display: grid; place-items: center; color: var(--text-2); text-align: center; }
-    @media (max-width: 734px) { .hint { display: none; } }
-  </style>
-  <script type="importmap">
-    { "imports": {
-        "three": "/assets/vendor/three/three.module.min.js",
-        "three/addons/": "/assets/vendor/three/addons/"
-    } }
-  </script>
 </head>
 <body>
 
   <header class="nav">
     <div class="wrap">
       <a class="nav-brand" href="/">Mafezzoli</a>
+      <nav aria-label="Hauptnavigation">
+        <ul>
+          <li class="nav-extra"><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#arbeiten">Arbeiten</a></li>
+          <li class="nav-extra"><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#anfrage">Anfrage</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <canvas id="stage" aria-label="Interaktive 3D-Szene: ein Feld aus Säulen, das sich in Wellen bewegt"></canvas>
+  <main>
 
-  <div class="caption">
-    <div class="wrap">
-      <div>
-        <h1>Wellenfeld.</h1>
-        <p>2’025 Säulen, eine Glaskugel.</p>
+    <section class="intro">
+      <picture class="intro-image">
+        <source media="(min-width: 900px)" srcset="/assets/img/zahnrad-breit.webp" width="2400" height="1200">
+        <img src="/assets/img/zahnrad.webp" width="1200" height="1000" fetchpriority="high" alt="Links ein altes Zahnrad mit ausgebrochenen Zähnen, rechts das gleiche Zahnrad neu gedruckt in Grün">
+      </picture>
+      <div class="intro-text">
+        <div class="wrap">
+          <h1 class="headline">Teile, die es nirgends zu kaufen gibt.</h1>
+          <p class="lead">Ich zeichne Halterungen, Ersatzteile und Einzelstücke nach deinen Massen und drucke sie auf meinem 3D-Drucker.</p>
+          <div class="btn-row">
+            <a class="btn" href="mailto:kontakt@mafezzoli.ch?subject=Anfrage%203D-Druck&amp;body=Hallo%0D%0A%0D%0AIch%20brauche%3A%0D%0A%0D%0AMasse%20%28L%C3%A4nge%2C%20Breite%2C%20H%C3%B6he%29%3A%0D%0A%0D%0AWof%C3%BCr%20und%20wo%20im%20Einsatz%3A%0D%0A%0D%0ASt%C3%BCckzahl%3A%0D%0A%0D%0AFotos%20h%C3%A4ngen%20an.%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A">Anfrage per Mail</a>
+            <a class="more" href="#ablauf">So läuft es ab</a>
+          </div>
+        </div>
       </div>
-      <p class="hint">Ziehen zum Drehen · Scrollen zum Zoomen<br>Zeiger übers Feld bewegen</p>
-    </div>
-  </div>
+    </section>
 
-  <script type="module" src="/3d/scene.js"></script>
+    <section class="section" id="leistungen">
+      <div class="wrap">
+        <h2 class="section-title">Was ich für dich drucke.</h2>
+        <ul class="services">
+          <li>
+            <img src="/assets/img/halterung.webp" width="1000" height="1250" loading="lazy" alt="Grüne Wandhalterung mit drei Schraubendrehern">
+            <h3>Halterungen</h3>
+            <p>Für Werkzeug, Geräte oder Kabel. Passend zu dem, was hinein soll, und zu dem Ort, an dem es hängt.</p>
+          </li>
+          <li>
+            <img src="/assets/img/ersatzteil.webp" width="1000" height="1250" loading="lazy" alt="Zerbrochener alter Drehknopf neben einem neu gedruckten in Grün">
+            <h3>Ersatzteile</h3>
+            <p>Ein Knopf, ein Clip oder ein Zahnrad ist gebrochen und nicht mehr erhältlich? Ich messe es aus und zeichne es nach.</p>
+          </li>
+          <li>
+            <img src="/assets/img/gehaeuse.webp" width="1000" height="1250" loading="lazy" alt="Offenes grünes Gehäuse mit einer Platine darin, der Deckel lehnt dahinter">
+            <h3>Eigene Ideen</h3>
+            <p>Gehäuse, Adapter, Prototypen. Eine Skizze von Hand reicht, um anzufangen.</p>
+          </li>
+        </ul>
+        <p class="note">Die Bilder zeigen am Computer gerenderte Beispielteile.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="arbeiten">
+      <div class="wrap">
+        <h2 class="section-title">Arbeiten.</h2>
+
+        <!--
+          Neues Projekt eintragen:
+          1. Foto in assets/img/ ablegen
+          2. In einer Kachel das <img> direkt in <div class="tile-media"> setzen:
+             <div class="tile-media"><img src="/assets/img/mein-projekt.jpg" alt="Kurze Bildbeschreibung" loading="lazy"></div>
+             Der Hinweis "Foto folgt" verschwindet dann von selbst.
+          3. Titel und Text ersetzen
+          Mehr Kacheln: einen <article> kopieren. "tile tile-wide" geht über die ganze Breite.
+          Eigene Projektseite: projekte/vorlage.html kopieren und aus <article class="tile">
+          ein <a class="tile" href="/projekte/mein-projekt.html"> machen.
+        -->
+        <div class="grid works">
+
+          <article class="tile tile-wide">
+            <div class="tile-media"></div>
+            <div class="tile-text">
+              <h3>Projekttitel</h3>
+              <p>Was es ist, wofür es gebraucht wird und aus welchem Material.</p>
+            </div>
+          </article>
+
+          <article class="tile">
+            <div class="tile-media"></div>
+            <div class="tile-text">
+              <h3>Projekttitel</h3>
+              <p>Was es ist, wofür es gebraucht wird und aus welchem Material.</p>
+            </div>
+          </article>
+
+          <article class="tile">
+            <div class="tile-media"></div>
+            <div class="tile-text">
+              <h3>Projekttitel</h3>
+              <p>Was es ist, wofür es gebraucht wird und aus welchem Material.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ablauf">
+      <div class="wrap">
+        <h2 class="section-title">So läuft es ab.</h2>
+        <ol class="steps">
+          <li>
+            <h3>Du schreibst mir</h3>
+            <p>Eine Mail mit Foto, Massen und ein, zwei Sätzen dazu, was das Teil können muss.</p>
+          </li>
+          <li>
+            <h3>Ich zeichne das Teil</h3>
+            <p>Du bekommst zuerst meine Fragen und einen Preis. Wenn es für dich passt, erstelle ich das 3D-Modell.</p>
+          </li>
+          <li>
+            <h3>Ich drucke es</h3>
+            <p>Du siehst das Modell, bevor der Drucker läuft. Dann drucke ich ein Stück oder gleich mehrere.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="anfrage">
+      <div class="wrap request">
+        <div>
+          <h2 class="section-title">Schreib mir, was du brauchst.</h2>
+          <p class="lead">Es muss nicht alles klar sein. Was fehlt, frage ich nach.</p>
+          <a class="contact-mail" href="mailto:kontakt@mafezzoli.ch">kontakt@mafezzoli.ch</a>
+          <div class="btn-row">
+            <a class="btn" href="mailto:kontakt@mafezzoli.ch?subject=Anfrage%203D-Druck&amp;body=Hallo%0D%0A%0D%0AIch%20brauche%3A%0D%0A%0D%0AMasse%20%28L%C3%A4nge%2C%20Breite%2C%20H%C3%B6he%29%3A%0D%0A%0D%0AWof%C3%BCr%20und%20wo%20im%20Einsatz%3A%0D%0A%0D%0ASt%C3%BCckzahl%3A%0D%0A%0D%0AFotos%20h%C3%A4ngen%20an.%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A">Anfrage per Mail</a>
+            <button class="btn btn-quiet" id="copy" type="button" aria-live="polite" hidden>Adresse kopieren</button>
+          </div>
+        </div>
+        <div class="checklist">
+          <h3>Das hilft in der Mail</h3>
+          <dl>
+            <div><dt>Fotos</dt><dd>Vom Teil und vom Ort, wo es hinkommt</dd></div>
+            <div><dt>Masse</dt><dd>Länge, Breite, Höhe und Löcher in Millimetern</dd></div>
+            <div><dt>Einsatz</dt><dd>Gewicht, Hitze, drinnen oder draussen</dd></div>
+            <div><dt>Stückzahl</dt><dd>Eins oder mehrere, Wunschfarbe</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© 2026 Mafezzoli</p>
+      <ul>
+        <li><a href="mailto:kontakt@mafezzoli.ch">kontakt@mafezzoli.ch</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Für alle ohne eingerichtetes Mailprogramm: Adresse in die Zwischenablage
+    const copy = document.getElementById('copy');
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('kontakt@mafezzoli.ch');
+          copy.textContent = 'Adresse kopiert';
+        } catch {
+          copy.textContent = 'Kopieren nicht möglich';
+        }
+        setTimeout(() => { copy.textContent = 'Adresse kopieren'; }, 2500);
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,5 +1,12 @@
 /* Mafezzoli – Basis-Styles */
 
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/assets/fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --text: #1d1d1f;
   --text-2: #6e6e73;
@@ -7,11 +14,11 @@
   --bg-2: #f5f5f7;
   --media: #e8e8ed;
   --line: #d2d2d7;
-  --link: #0066cc;
+  --link: #0a7441;
+  --on-link: #ffffff;
   --nav: rgba(251, 251, 253, 0.8);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --wide: 1024px;
+  --font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --wide: 1120px;
   --narrow: 692px;
 }
 
@@ -23,7 +30,8 @@
     --bg-2: #161617;
     --media: #232325;
     --line: #424245;
-    --link: #2997ff;
+    --link: #4cc98a;
+    --on-link: #06210f;
     --nav: rgba(22, 22, 23, 0.8);
   }
 }
@@ -49,8 +57,8 @@ body {
   color: var(--text);
   font-family: var(--font);
   font-size: 17px;
-  line-height: 1.47;
-  letter-spacing: -0.022em;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -101,7 +109,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 48px;
+  height: 56px;
 }
 
 .nav-brand {
@@ -113,6 +121,7 @@ a:hover {
 
 .nav ul {
   display: flex;
+  align-items: center;
   gap: 28px;
   margin: 0;
   padding: 0;
@@ -120,9 +129,10 @@ a:hover {
 }
 
 .nav ul a {
+  display: block;
+  padding: 10px 0;
   color: var(--text);
-  font-size: 12px;
-  letter-spacing: -0.01em;
+  font-size: 15px;
   opacity: 0.8;
 }
 
@@ -138,7 +148,8 @@ a:hover {
   font-size: clamp(40px, 7vw, 80px);
   font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .section-title {
@@ -146,15 +157,16 @@ a:hover {
   font-size: clamp(32px, 5vw, 48px);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.003em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .lead {
   margin: 16px 0 0;
   color: var(--text-2);
   font-size: clamp(19px, 2.4vw, 24px);
-  line-height: 1.33;
-  letter-spacing: 0.005em;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
 }
 
 .more::after {
@@ -231,7 +243,7 @@ a:hover {
   font-size: 28px;
   font-weight: 600;
   line-height: 1.14;
-  letter-spacing: 0.007em;
+  letter-spacing: -0.015em;
 }
 
 .tile p {
@@ -280,7 +292,7 @@ a:hover {
   margin: 0 0 1em;
   font-size: 21px;
   line-height: 1.38;
-  letter-spacing: 0.011em;
+  letter-spacing: -0.008em;
 }
 
 .prose p:last-child {
@@ -327,7 +339,7 @@ a:hover {
 .contact-mail {
   font-size: clamp(21px, 3vw, 28px);
   font-weight: 600;
-  letter-spacing: 0.004em;
+  letter-spacing: -0.015em;
 }
 
 /* Projektseite */
@@ -381,7 +393,7 @@ a:hover {
   font-size: 28px;
   font-weight: 600;
   line-height: 1.14;
-  letter-spacing: 0.007em;
+  letter-spacing: -0.015em;
 }
 
 .article-body .figure {
@@ -411,8 +423,7 @@ a:hover {
   padding: 20px 0 24px;
   background: var(--bg-2);
   color: var(--text-2);
-  font-size: 12px;
-  letter-spacing: -0.01em;
+  font-size: 14px;
 }
 
 .footer .wrap {
@@ -440,10 +451,229 @@ a:hover {
   color: var(--text-2);
 }
 
+/* Knöpfe */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--link);
+  border-radius: 24px;
+  background: var(--link);
+  color: var(--on-link);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--link) 86%, var(--text));
+  text-decoration: none;
+}
+
+.btn-quiet,
+.btn-quiet:hover {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-quiet:hover { border-color: var(--text-2); }
+
+.btn[hidden] { display: none; }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 32px;
+}
+
+/* Startseite: Einstieg mit Bild */
+
+.intro { position: relative; }
+
+.intro-text { padding: 56px 0 40px; }
+
+.intro .headline { font-size: clamp(40px, 5.4vw, 72px); }
+
+.intro .lead { max-width: 32em; }
+
+.intro-image img {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  /* Text liegt auf dem hellen Bild, darum hier immer die hellen Farben */
+  .intro {
+    --text: #1d1d1f;
+    --text-2: #515156;
+    --link: #0a7441;
+    --on-link: #ffffff;
+    display: grid;
+    align-items: center;
+    min-height: min(720px, 50vw, 100svh - 56px);
+    background: #dcdde0;
+    color: var(--text);
+  }
+
+  .intro-image { position: absolute; inset: 0; }
+
+  .intro-image img { height: 100%; aspect-ratio: auto; }
+
+  .intro-text { position: relative; padding: 64px 0; }
+
+  .intro .headline { max-width: 8.6em; }
+
+  .intro .lead { width: 41%; max-width: 19em; }
+}
+
+/* Leistungen */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.services h3 {
+  margin: 24px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.services p {
+  margin: 8px 0 0;
+  color: var(--text-2);
+}
+
+.note {
+  margin: 40px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+/* Portfolio: verschwindet, sobald ein <img> eingesetzt ist */
+
+.works .tile-text { padding: 28px 28px 32px; text-align: left; }
+
+.works .tile h3 { font-size: 24px; }
+
+.works .tile-media { margin: 0; }
+
+.works .tile-media:empty {
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.works .tile-media:empty::after { content: "Foto folgt"; }
+
+/* Ablauf */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  padding-top: 20px;
+  border-top: 1px solid var(--text);
+  counter-increment: step;
+}
+
+.steps h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.steps h3::before { content: counter(step) ". "; }
+
+.steps p {
+  margin: 8px 0 0;
+  color: var(--text-2);
+}
+
+/* Anfrage */
+
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 56px 80px;
+  align-items: start;
+}
+
+.request .section-title { margin: 0; }
+
+.request .contact-mail {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+.request .btn-row { gap: 12px; margin-top: 24px; }
+
+.checklist h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.checklist dl { margin: 0; }
+
+.checklist dl div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.checklist dl div:last-child { border-bottom: 0; }
+
+.checklist dt { font-weight: 600; }
+
+.checklist dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
 /* Mobile */
 
 @media (max-width: 734px) {
   .nav ul { gap: 20px; }
+  .nav .nav-extra { display: none; }
+  .services, .steps, .request { grid-template-columns: minmax(0, 1fr); }
+  .services { gap: 48px; }
+  .services img { aspect-ratio: 1; }
+  .steps { gap: 32px; }
+  .request { gap: 48px; }
   .hero { padding: 80px 0 72px; }
   .hero-links { flex-direction: column; gap: 12px; font-size: 17px; }
   .section { padding: 72px 0; }
