@@ -1,0 +1,7 @@
+# Diese Dateien werden nicht auf mafezzoli.ch veröffentlicht
+.git
+.gitignore
+.assetsignore
+README.md
+wrangler.jsonc
+flyer

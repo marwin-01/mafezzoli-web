@@ -3,19 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3D-Druck nach Mass: Halterungen und Ersatzteile – Mafezzoli</title>
-  <meta name="description" content="Halterungen, Ersatzteile und Einzelstücke, nach deinen Massen gezeichnet und 3D-gedruckt.">
+  <title>Ersatzteile nachmachen lassen, Halterungen nach Mass – Mafezzoli</title>
+  <meta name="description" content="Kunststoffteil gebrochen und nicht mehr erhältlich? Ich zeichne es nach und mache es neu, mit dem 3D-Drucker. Auch Halterungen und Einzelstücke nach Mass.">
   <link rel="canonical" href="https://mafezzoli.ch/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="3D-Druck nach Mass – Mafezzoli">
-  <meta property="og:description" content="Halterungen, Ersatzteile und Einzelstücke, nach deinen Massen gezeichnet und gedruckt.">
+  <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Kaputtes Teil? Ich mache es neu.">
+  <meta property="og:description" content="Ersatzteile, Halterungen und Einzelstücke, nach deinen Massen gezeichnet und mit dem 3D-Drucker gemacht.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mafezzoli.ch/">
   <meta property="og:image" content="https://mafezzoli.ch/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ein zerbrochenes altes Zahnrad neben dem gleichen Zahnrad, neu gedruckt in Blau">
+  <meta property="og:site_name" content="Mafezzoli">
+  <meta property="og:locale" content="de_CH">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mafezzoli.ch/#website",
+      "url": "https://mafezzoli.ch/",
+      "name": "Mafezzoli",
+      "inLanguage": "de-CH",
+      "publisher": {
+        "@id": "https://mafezzoli.ch/#anbieter"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mafezzoli.ch/#anbieter",
+      "name": "Mafezzoli",
+      "url": "https://mafezzoli.ch/"
+    },
+    {
+      "@type": "Service",
+      "name": "Ersatzteile und Halterungen aus dem 3D-Drucker",
+      "serviceType": "3D-Druck nach Mass",
+      "description": "Kunststoffteil gebrochen und nicht mehr erhältlich? Ich zeichne es nach und mache es neu, mit dem 3D-Drucker. Auch Halterungen und Einzelstücke nach Mass.",
+      "url": "https://mafezzoli.ch/",
+      "image": "https://mafezzoli.ch/assets/img/og.jpg",
+      "provider": {
+        "@id": "https://mafezzoli.ch/#anbieter"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Leistungen",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Halterungen nach Mass"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ersatzteile nachmachen"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Einzelstücke und Prototypen"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -24,7 +91,7 @@
       <a class="nav-brand" href="/">Mafezzoli</a>
       <nav aria-label="Hauptnavigation">
         <ul>
-          <li class="nav-extra"><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
           <li><a href="#arbeiten">Arbeiten</a></li>
           <li class="nav-extra"><a href="#ablauf">Ablauf</a></li>
           <li><a href="#anfrage">Anfrage</a></li>
@@ -37,13 +104,15 @@
 
     <section class="intro">
       <picture class="intro-image">
+        <source media="(min-width: 900px) and (prefers-color-scheme: dark)" srcset="/assets/img/zahnrad-breit-dunkel.webp" width="2400" height="1200">
+        <source media="(prefers-color-scheme: dark)" srcset="/assets/img/zahnrad-dunkel.webp" width="1200" height="1000">
         <source media="(min-width: 900px)" srcset="/assets/img/zahnrad-breit.webp" width="2400" height="1200">
         <img src="/assets/img/zahnrad.webp" width="1200" height="1000" fetchpriority="high" alt="Links ein altes Zahnrad mit ausgebrochenen Zähnen, rechts das gleiche Zahnrad neu gedruckt in Blau">
       </picture>
       <div class="intro-text">
         <div class="wrap">
           <h1 class="headline">Teile, die es nirgends zu kaufen gibt.</h1>
-          <p class="lead">Ich zeichne Halterungen, Ersatzteile und Einzelstücke nach deinen Massen und drucke sie auf meinem 3D-Drucker.</p>
+          <p class="lead">Ist ein Teil aus Kunststoff gebrochen? Ich mache es mit dem 3D-Drucker neu. Auch Halterungen nach deinen Massen.</p>
           <div class="btn-row">
             <a class="btn" href="#leistungen">Leistungen ansehen</a>
             <a class="more" href="#ablauf">So läuft es ab</a>
@@ -57,17 +126,26 @@
         <h2 class="section-title">Was ich für dich drucke.</h2>
         <ul class="services">
           <li>
-            <img src="/assets/img/halterung.webp" width="1000" height="1250" loading="lazy" alt="Blaue Wandhalterung mit drei Schraubendrehern">
-            <h3>Halterungen</h3>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/img/halterung-dunkel.webp" width="1000" height="1250">
+              <img src="/assets/img/halterung.webp" width="1000" height="1250" loading="lazy" alt="Blaue Wandhalterung mit drei Schraubendrehern">
+            </picture>
+            <h3>Halterungen nach Mass</h3>
             <p>Für Werkzeug, Geräte oder Kabel. Passend zu dem, was hinein soll, und zu dem Ort, an dem es hängt.</p>
           </li>
           <li>
-            <img src="/assets/img/ersatzteil.webp" width="1000" height="1250" loading="lazy" alt="Zerbrochener alter Drehknopf neben einem neu gedruckten in Blau">
-            <h3>Ersatzteile</h3>
-            <p>Ein Knopf, ein Clip oder ein Zahnrad ist gebrochen und nicht mehr erhältlich? Ich messe es aus und zeichne es nach.</p>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/img/ersatzteil-dunkel.webp" width="1000" height="1250">
+              <img src="/assets/img/ersatzteil.webp" width="1000" height="1250" loading="lazy" alt="Zerbrochener alter Drehknopf neben einem neu gedruckten in Blau">
+            </picture>
+            <h3>Ersatzteile nachmachen</h3>
+            <p>Ein Drehknopf, ein Griff oder ein Zahnrad ist gebrochen und nicht mehr erhältlich? Ich zeichne es nach und drucke es neu.</p>
           </li>
           <li>
-            <img src="/assets/img/gehaeuse.webp" width="1000" height="1250" loading="lazy" alt="Offenes blaues Gehäuse mit einer Platine darin, der Deckel lehnt dahinter">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/img/gehaeuse-dunkel.webp" width="1000" height="1250">
+              <img src="/assets/img/gehaeuse.webp" width="1000" height="1250" loading="lazy" alt="Offenes blaues Gehäuse mit einer Platine darin, der Deckel lehnt dahinter">
+            </picture>
             <h3>Eigene Ideen</h3>
             <p>Gehäuse, Adapter, Prototypen. Eine Skizze von Hand reicht, um anzufangen.</p>
           </li>
@@ -91,7 +169,7 @@
           Eigene Projektseite: projekte/vorlage.html kopieren und aus <article class="tile">
           ein <a class="tile" href="/projekte/mein-projekt.html"> machen.
         -->
-        <div class="grid works">
+        <div class="grid works" data-nosnippet>
 
           <article class="tile tile-wide">
             <div class="tile-media"></div>
@@ -141,7 +219,39 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="anfrage">
+    <section class="section section-alt" id="fragen">
+      <div class="wrap faq">
+        <h2 class="section-title">Häufige Fragen.</h2>
+        <div>
+          <details open>
+            <summary>Was ist 3D-Druck überhaupt?</summary>
+            <p>Ein 3D-Drucker baut ein Teil aus Kunststoff Schicht für Schicht auf. So lässt sich auch ein einzelnes Stück herstellen, ohne teure Gussform.</p>
+          </details>
+          <details>
+            <summary>Mein Teil ist zerbrochen. Geht das noch?</summary>
+            <p>Oft ja. Bewahre alle Bruchstücke auf. Daran lassen sich Form und Masse meist noch ablesen.</p>
+          </details>
+          <details>
+            <summary>Was lässt sich nachmachen?</summary>
+            <p>Zum Beispiel Drehknöpfe, Griffe, Abdeckungen, Clips, Möbelfüsse, Halter und kleine Zahnräder aus Kunststoff.</p>
+          </details>
+          <details>
+            <summary>Was geht nicht?</summary>
+            <p>Teile, von denen die Sicherheit abhängt, etwa an Bremsen, Leitern oder Stromanschlüssen. Auch für sehr heisse Stellen, zum Beispiel direkt am Kochfeld, eignet sich gedruckter Kunststoff nicht.</p>
+          </details>
+          <details>
+            <summary>Muss ich mich mit Computern auskennen?</summary>
+            <p>Nein. Ein Foto und die Masse genügen, gemessen mit dem Lineal oder Meter. Das Zeichnen am Computer übernehme ich.</p>
+          </details>
+          <details>
+            <summary>Was kostet ein Teil?</summary>
+            <p>Das hängt von Grösse und Aufwand ab. Du bekommst einen Preis, bevor ich anfange.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="anfrage">
       <div class="wrap request">
         <div>
           <h2 class="section-title">Anfragen sind bald möglich.</h2>
