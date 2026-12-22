@@ -6,7 +6,7 @@ Statische Seite, ohne Build-Schritt. Wird über Cloudflare (wrangler.jsonc) ausg
 - `start.html` – frühere Portfolio-Startseite, nicht verlinkt und auf noindex
 - `projekte/vorlage.html` – Vorlage für eine Projektseite
 - `assets/style.css` – alle Styles
-- `assets/img/` – Bilder. Zahnrad, Halterung, Ersatzteil und Gehäuse sind gerenderte Beispielteile und können durch eigene Fotos mit gleichem Dateinamen ersetzt werden.
+- `assets/img/` – Bilder. Zahnrad, Halterung, Ersatzteil und Gehäuse sind gerenderte Beispielteile und können durch eigene Fotos mit gleichem Dateinamen ersetzt werden. Die Dateien mit `-dunkel` erscheinen im Dunkelmodus. Gibt es davon keine eigene Version, die `<source>`-Zeile mit `prefers-color-scheme: dark` in `index.html` löschen.
 - `assets/fonts/hanken-grotesk/` – Schrift Hanken Grotesk (OFL)
 - `bruno/` – „Bruno und der Hut“, gezeichnete Scroll-Geschichte (Canvas, Schrift Caveat unter OFL in `assets/fonts/caveat/`)
 - `mz-1/` – Produktseite für den erfundenen Timer mz-1 (three.js, funktionierender Timer, Explosionszeichnung beim Scrollen)

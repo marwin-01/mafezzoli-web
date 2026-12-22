@@ -12,10 +12,13 @@
   --text-2: #66666b;
   --bg: #ffffff;
   --bg-2: #f5f5f7;
+  --card: #ffffff;
   --media: #eaeaee;
+  --intro-bg: #ededef;
   --line: #d2d2d7;
+  --step-line: #1d1d1f;
   --link: #1a55cc;
-  --on-link: #ffffff;
+  --btn: #1a55cc;
   --nav: rgba(251, 251, 253, 0.8);
   --font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --wide: 1120px;
@@ -24,15 +27,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #f5f5f7;
-    --text-2: #a1a1a6;
-    --bg: #000000;
-    --bg-2: #161617;
-    --media: #232325;
-    --line: #424245;
-    --link: #7fabff;
-    --on-link: #071a40;
-    --nav: rgba(22, 22, 23, 0.8);
+    color-scheme: dark;
+    --text: #f3f4f6;
+    --text-2: #a7abb3;
+    --bg: #101114;
+    --bg-2: #17181c;
+    --card: #212328;
+    --media: #2b2d33;
+    --intro-bg: #101114;
+    --line: #34373e;
+    --step-line: #565a63;
+    --link: #8db4ff;
+    --btn: #2a62e0;
+    --nav: rgba(16, 17, 20, 0.8);
   }
 }
 
@@ -113,6 +120,7 @@ a:hover {
 }
 
 .nav-brand {
+  padding: 11px 0;
   color: var(--text);
   font-size: 17px;
   font-weight: 600;
@@ -130,7 +138,7 @@ a:hover {
 
 .nav ul a {
   display: block;
-  padding: 10px 0;
+  padding: 12px 0;
   color: var(--text);
   font-size: 15px;
   opacity: 0.8;
@@ -219,7 +227,7 @@ a:hover {
 }
 
 .section-alt .tile {
-  background: var(--bg);
+  background: var(--card);
 }
 
 .tile:hover {
@@ -459,10 +467,10 @@ a:hover {
   justify-content: center;
   min-height: 48px;
   padding: 0 24px;
-  border: 1px solid var(--link);
+  border: 1px solid var(--btn);
   border-radius: 24px;
-  background: var(--link);
-  color: var(--on-link);
+  background: var(--btn);
+  color: #ffffff;
   font: inherit;
   font-weight: 600;
   white-space: nowrap;
@@ -470,7 +478,7 @@ a:hover {
 }
 
 .btn:hover {
-  background: color-mix(in srgb, var(--link) 86%, var(--text));
+  background: color-mix(in srgb, var(--btn) 88%, #000000);
   text-decoration: none;
 }
 
@@ -493,16 +501,16 @@ a:hover {
   margin-top: 32px;
 }
 
-/* Helle Bilder im Dunkelmodus etwas zurücknehmen */
-
-@media (prefers-color-scheme: dark) {
-  .intro-image img,
-  .services img { filter: brightness(0.9); }
-}
+.btn-row .more { padding: 11px 0; }
 
 /* Startseite: Einstieg mit Bild */
 
 .intro { position: relative; }
+
+.intro-image {
+  position: relative;
+  display: block;
+}
 
 .intro-text { padding: 56px 0 40px; }
 
@@ -512,33 +520,44 @@ a:hover {
 
 .intro-image img {
   width: 100%;
-  aspect-ratio: 6 / 5;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: 50% 36%;
 }
 
 @media (min-width: 900px) {
-  /* Text liegt auf dem hellen Bild, darum hier immer die hellen Farben */
   .intro {
-    --text: #1d1d1f;
-    --text-2: #515156;
-    --link: #1a55cc;
-    --on-link: #ffffff;
     display: grid;
     align-items: center;
     min-height: min(720px, 50vw, 100svh - 56px);
-    background: #ededef;
-    color: var(--text);
+    background: var(--intro-bg);
   }
 
   .intro-image { position: absolute; inset: 0; }
 
-  .intro-image img { height: 100%; aspect-ratio: auto; }
+  .intro-image img { height: 100%; aspect-ratio: auto; object-position: center; }
 
   .intro-text { position: relative; padding: 64px 0; }
 
   .intro .headline { max-width: 8.6em; }
 
   .intro .lead { width: 41%; max-width: 19em; }
+}
+
+/* Im Dunkelmodus läuft das Bild unten in den Seitenhintergrund aus */
+@media (prefers-color-scheme: dark) {
+  .intro-image::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 30%;
+    background: linear-gradient(to top, var(--bg), transparent);
+  }
+
+  .services img {
+    outline: 1px solid rgba(255, 255, 255, 0.09);
+    outline-offset: -1px;
+  }
 }
 
 /* Leistungen */
@@ -609,7 +628,7 @@ a:hover {
 
 .steps li {
   padding-top: 20px;
-  border-top: 1px solid var(--text);
+  border-top: 1px solid var(--step-line);
   counter-increment: step;
 }
 
@@ -676,14 +695,9 @@ a:hover {
 @media (max-width: 734px) {
   .nav ul { gap: 20px; }
   .nav .nav-extra { display: none; }
-  .services, .steps, .request { grid-template-columns: minmax(0, 1fr); }
-  .services { gap: 48px; }
-  .services img { aspect-ratio: 1; }
-  .steps { gap: 32px; }
-  .request { gap: 48px; }
   .hero { padding: 80px 0 72px; }
   .hero-links { flex-direction: column; gap: 12px; font-size: 17px; }
-  .section { padding: 72px 0; }
+  .section { padding: 56px 0; }
   .grid { grid-template-columns: 1fr; gap: 16px; }
   .tile-wide .tile-media { aspect-ratio: 4 / 3; }
   .tile-text { padding: 32px 24px 28px; }
@@ -691,4 +705,56 @@ a:hover {
   .prose p { font-size: 19px; }
   .facts { grid-template-columns: 1fr; gap: 16px; }
   .article-head { padding: 56px 0 32px; }
+
+  .section-title { margin-bottom: 24px; font-size: 30px; }
+
+  /* Einstieg: Bild, Titel und Knopf passen zusammen auf den ersten Bildschirm */
+  .intro-image img { aspect-ratio: 3 / 2; max-height: 38svh; }
+  .intro-text { padding: 24px 0 16px; }
+  .intro .headline { font-size: clamp(34px, 10.2vw, 44px); }
+  .intro .lead { margin-top: 12px; font-size: 18px; }
+  .intro .btn-row { margin-top: 20px; }
+
+  /* Leistungen und Arbeiten: seitlich wischen, die nächste Karte schaut hervor */
+  .services,
+  .works {
+    display: flex;
+    gap: 14px;
+    margin-inline: -22px;
+    padding-inline: 22px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 22px;
+    scrollbar-width: none;
+  }
+  .services::-webkit-scrollbar,
+  .works::-webkit-scrollbar { display: none; }
+  .services > *,
+  .works > * { flex: 0 0 min(78%, 320px); scroll-snap-align: start; }
+  .services img { aspect-ratio: 1; }
+  .services h3,
+  .works .tile h3,
+  .steps h3 { font-size: 21px; }
+  .services h3 { margin-top: 16px; }
+  .works .tile-text { padding: 20px 20px 24px; }
+  .note { margin-top: 24px; }
+
+  /* Ablauf: Nummer links, Text rechts */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .steps li {
+    position: relative;
+    padding: 18px 0 18px 40px;
+    border-color: var(--line);
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps h3::before { position: absolute; left: 0; color: var(--link); content: counter(step); }
+
+  .request { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .checklist {
+    padding: 20px 20px 8px;
+    border-radius: 18px;
+    background: var(--card);
+  }
+  .checklist dl div { grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; }
 }
