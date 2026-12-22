@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Aushang mit Abreisszetteln – Mafezzoli</title>
+  <!--
+    Kontakt ergänzen: unten bei "KONTAKT" Telefon oder Mail eintragen. Beides
+    erscheint dann auf dem Aushang und auf allen Zetteln.
+    Danach im Browser drucken: A4 hoch, Massstab 100 %, Ränder "Keine",
+    Hintergrundgrafiken an. Oder als PDF speichern.
+  -->
+  <style>
+    @font-face {
+      font-family: "Hanken Grotesk";
+      src: url("../assets/fonts/hanken-grotesk/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    @page { size: 210mm 297mm; margin: 0; }
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0; background: #ffffff; color: #111111; font-family: "Hanken Grotesk", Arial, sans-serif; }
+    p, h1, ul { margin: 0; padding: 0; }
+
+    .blatt { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+
+    h1 {
+      position: absolute; left: 14mm; top: 13mm;
+      font-size: 66pt; font-weight: 700; line-height: 1; letter-spacing: -0.03em;
+    }
+    h1 span { color: #1a55cc; }
+    .bild { position: absolute; left: 14mm; top: 60mm; width: 182mm; height: 86mm; object-fit: cover; }
+    .text { position: absolute; left: 14mm; top: 147mm; width: 122mm; }
+    .text p { font-size: 21pt; font-weight: 500; line-height: 1.28; letter-spacing: -0.01em; }
+    .text h2 { margin: 5mm 0 0.5mm; font-size: 15.5pt; font-weight: 700; }
+    .text ul { list-style: none; font-size: 15.5pt; line-height: 1.42; }
+    .text li::before { content: "– "; }
+
+    .kontakt { position: absolute; right: 14mm; top: 148mm; width: 48mm; }
+    .kontakt img { display: block; width: 48mm; height: 48mm; }
+    .kontakt p { margin-top: 3.5mm; font-size: 24.5pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: #1a55cc; white-space: nowrap; }
+    .kontakt .zusatz { margin-top: 1.5mm; font-size: 19pt; letter-spacing: 0; color: #111111; }
+
+    /* Acht Abreisszettel, je 26.25 × 62 mm */
+    .zettel { position: absolute; left: 0; bottom: 0; display: flex; width: 210mm; height: 62mm; border-top: 0.25mm solid #9a9aa0; }
+    .zettel > div { position: relative; width: 26.25mm; height: 100%; border-left: 0.3mm dashed #77777d; }
+    .zettel > div:first-child { border-left: 0; }
+    .zettel img { position: absolute; left: 50%; bottom: 7mm; width: 16mm; height: 16mm; transform: translateX(-50%); }
+    .zettel div div {
+      position: absolute; left: 0; right: 0; top: 2mm; height: 35mm;
+      display: flex; flex-direction: column; justify-content: center;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      white-space: nowrap; line-height: 1.25;
+    }
+    .zettel b { font-size: 16.5pt; letter-spacing: -0.01em; }
+    .zettel span { font-size: 13pt; font-weight: 500; }
+    .zettel .mail { font-size: 9.5pt; }
+
+    @media screen {
+      body { background: #d9d9de; }
+      .blatt { margin: 10mm auto; background: #ffffff; }
+    }
+  </style>
+</head>
+<body>
+  <main class="blatt">
+    <h1>Kaputtes Teil?<br><span>Ich mache es neu.</span></h1>
+    <img class="bild" src="zahnrad-druck.jpg" alt="Zerbrochenes altes Zahnrad neben einem neuen in Blau">
+    <div class="text">
+      <p>Drehknopf, Griff, Halterung oder Zahnrad: Was es nicht mehr zu kaufen gibt, zeichne ich nach und drucke es mit dem 3D-Drucker.</p>
+      <h2>Das hilft:</h2>
+      <ul>
+        <li>Alle Bruchstücke aufbewahren</li>
+        <li>Ein Foto machen</li>
+        <li>Länge, Breite und Höhe messen</li>
+      </ul>
+    </div>
+    <div class="kontakt">
+      <img src="qr.svg" alt="QR-Code zu mafezzoli.ch">
+      <p>mafezzoli.ch</p>
+    </div>
+    <div class="zettel" id="zettel"></div>
+  </main>
+
+  <script>
+    const KONTAKT = {
+      telefon: '',   // z. B. '079 123 45 67'
+      mail: '',      // z. B. 'name@beispiel.ch'
+    };
+
+    const el = (tag, text, cls) => {
+      const e = document.createElement(tag);
+      if (text) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const oben = document.querySelector('.kontakt');
+    if (KONTAKT.telefon) oben.append(el('p', KONTAKT.telefon, 'zusatz'));
+    if (KONTAKT.mail) {
+      const zeile = el('p', KONTAKT.mail);
+      zeile.style.cssText = 'margin-top: 3mm; font-size: 18pt; font-weight: 700';
+      document.querySelector('.text').append(zeile);
+    }
+    for (let i = 0; i < 8; i++) {
+      const zettel = el('div'), text = el('div'), qr = el('img');
+      text.append(el('span', 'Ersatzteile'));
+      if (!KONTAKT.telefon && !KONTAKT.mail) text.append(el('span', 'nach Mass'));
+      text.append(el('b', 'mafezzoli.ch'));
+      if (KONTAKT.telefon) text.append(el('span', KONTAKT.telefon));
+      if (KONTAKT.mail) text.append(el('span', KONTAKT.mail, 'mail'));
+      qr.src = 'qr.svg';
+      qr.alt = '';
+      zettel.append(text, qr);
+      document.getElementById('zettel').append(zettel);
+    }
+  </script>
+</body>
+</html>
