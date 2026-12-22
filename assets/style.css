@@ -9,12 +9,12 @@
 
 :root {
   --text: #1d1d1f;
-  --text-2: #6e6e73;
+  --text-2: #66666b;
   --bg: #ffffff;
   --bg-2: #f5f5f7;
-  --media: #e8e8ed;
+  --media: #eaeaee;
   --line: #d2d2d7;
-  --link: #0a7441;
+  --link: #1a55cc;
   --on-link: #ffffff;
   --nav: rgba(251, 251, 253, 0.8);
   --font: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -30,8 +30,8 @@
     --bg-2: #161617;
     --media: #232325;
     --line: #424245;
-    --link: #4cc98a;
-    --on-link: #06210f;
+    --link: #7fabff;
+    --on-link: #071a40;
     --nav: rgba(22, 22, 23, 0.8);
   }
 }
@@ -493,6 +493,13 @@ a:hover {
   margin-top: 32px;
 }
 
+/* Helle Bilder im Dunkelmodus etwas zurücknehmen */
+
+@media (prefers-color-scheme: dark) {
+  .intro-image img,
+  .services img { filter: brightness(0.9); }
+}
+
 /* Startseite: Einstieg mit Bild */
 
 .intro { position: relative; }
@@ -514,12 +521,12 @@ a:hover {
   .intro {
     --text: #1d1d1f;
     --text-2: #515156;
-    --link: #0a7441;
+    --link: #1a55cc;
     --on-link: #ffffff;
     display: grid;
     align-items: center;
     min-height: min(720px, 50vw, 100svh - 56px);
-    background: #dcdde0;
+    background: #ededef;
     color: var(--text);
   }
 
